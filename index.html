@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>শুভ জন্মদিন, সুভদীপ চন্দ্র!</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#1b0f33; --plum:#2e1a52; --marigold:#ffb703; --rose:#ff5d8f; --mint:#7ee8c7; --paper:#fff3dc;
+  --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  font-family:'Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif;color:var(--paper);background:var(--night);
+  background-image:
+    radial-gradient(circle at 15% 10%,rgba(255,93,143,.28),transparent 45%),
+    radial-gradient(circle at 90% 85%,rgba(255,183,3,.22),transparent 45%);
+  background-attachment:fixed;overflow-x:hidden;
+}
+canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+.screen{display:none;min-height:100%;padding:calc(28px + var(--safe-t)) 22px calc(28px + var(--safe-b));flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}
+.screen.on{display:flex;animation:in .5s ease both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+h1,h2{font-family:'Noto Serif Bengali','Hind Siliguri',serif;line-height:1.35}
+.hero-cake{font-size:76px;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-4deg)}}
+.hb{font-size:clamp(34px,11vw,56px);font-weight:800;color:var(--marigold)}
+.name{font-size:clamp(40px,14vw,72px);font-weight:800;background:linear-gradient(90deg,var(--rose),var(--marigold));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:6px}
+.sub{max-width:30ch;opacity:.85;font-size:17px;line-height:1.5}
+
+.btn{
+  font:700 19px 'Hind Siliguri',sans-serif;border:0;border-radius:999px;padding:15px 34px;cursor:pointer;color:var(--night);
+  background:var(--marigold);box-shadow:0 6px 0 #b57f00,0 14px 24px rgba(0,0,0,.35);transition:transform .12s, box-shadow .12s;
+}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #b57f00,0 6px 12px rgba(0,0,0,.35)}
+.btn:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.btn.rose{background:var(--rose);color:#fff;box-shadow:0 6px 0 #b0284f,0 14px 24px rgba(0,0,0,.35)}
+.btn.rose:active{box-shadow:0 2px 0 #b0284f,0 6px 12px rgba(0,0,0,.35)}
+.btn.ghost{background:var(--plum);color:var(--paper);box-shadow:0 6px 0 #170a2b,0 14px 24px rgba(0,0,0,.35)}
+
+/* memories */
+#memories{justify-content:flex-start;padding-top:calc(34px + var(--safe-t))}
+.title{font-size:clamp(28px,8vw,40px);font-weight:800}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;width:calc(100% + 44px);margin:0 -22px;padding:14px 22px 22px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.mem{flex:0 0 78%;max-width:320px;scroll-snap-align:center;background:var(--paper);color:var(--night);border-radius:26px;padding:12px 12px 22px;text-align:left;box-shadow:0 18px 30px rgba(0,0,0,.4)}
+.mem:nth-child(odd){transform:rotate(-2deg)}.mem:nth-child(even){transform:rotate(2deg)}
+.pic{height:170px;border-radius:18px;display:grid;place-items:center;font-size:64px;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover}
+.mem h2{font-size:23px;margin:14px 8px 6px}
+.mem p{font-size:15.5px;line-height:1.5;margin:0 8px}
+.hint{font-size:14px;opacity:.7}
+
+/* questions */
+.progress{display:flex;gap:8px}
+.progress i{width:26px;height:8px;border-radius:9px;background:rgba(255,243,220,.2)}
+.progress i.done{background:var(--mint)}
+.q{font-family:'Noto Serif Bengali','Hind Siliguri',serif;font-weight:600;font-size:clamp(24px,7vw,34px);line-height:1.5;max-width:16em;min-height:3.6em;display:flex;align-items:center}
+.row{display:flex;gap:22px;align-items:center;justify-content:center;min-height:70px}
+#no{position:relative;z-index:20;transition:left .25s cubic-bezier(.3,1.6,.5,1),top .25s cubic-bezier(.3,1.6,.5,1)}
+#no.flying{position:fixed}
+.taunt{min-height:26px;color:var(--mint);font-weight:700}
+.party{width:100%;max-width:340px;background:rgba(255,243,220,.08);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px;align-items:center}
+.party h2{font-size:22px;color:var(--mint)}
+.party input{font:600 18px 'Hind Siliguri',sans-serif;width:100%;padding:12px 14px;border-radius:14px;border:2px solid rgba(255,243,220,.35);background:var(--night);color:var(--paper);color-scheme:dark}
+#partyOut{font-weight:700;color:var(--marigold);min-height:26px;line-height:1.5}
+
+/* finale */
+.big{font-size:clamp(34px,10vw,52px);font-weight:800;color:var(--marigold)}
+.note{background:rgba(255,243,220,.08);border:2px dashed rgba(255,243,220,.35);border-radius:22px;padding:20px;max-width:34ch;line-height:1.6;font-size:17px}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+
+<!-- 1. Welcome -->
+<section class="screen on" id="welcome">
+  <div class="hero-cake">🎂</div>
+  <h1 class="hb">শুভ জন্মদিন</h1>
+  <h1 class="name" id="nameBig"></h1>
+  <p class="sub">কেউ শুধু তোমার জন্য এটা বানিয়েছে। সারপ্রাইজটা খুলতে ট্যাপ করো।</p>
+  <button class="btn" id="start">সারপ্রাইজ খোলো</button>
+</section>
+
+<!-- 2. Memories -->
+<section class="screen" id="memories">
+  <h2 class="title">আমাদের সেরা স্মৃতি</h2>
+  <p class="hint">সোয়াইপ করো</p>
+  <div class="rail" id="rail"></div>
+  <button class="btn rose" id="toQ">কয়েকটা প্রশ্ন</button>
+</section>
+
+<!-- 3. Questions -->
+<section class="screen" id="quiz">
+  <div class="progress" id="progress"></div>
+  <p class="q" id="qText"></p>
+  <div class="row" id="row">
+    <button class="btn" id="yes">হ্যাঁ</button>
+    <button class="btn ghost" id="no">না</button>
+  </div>
+  <p class="taunt" id="taunt"></p>
+</section>
+
+<!-- 4. Finale -->
+<section class="screen" id="finale">
+  <div class="hero-cake">🎉</div>
+  <h1 class="big" id="finalTitle"></h1>
+  <div class="note" id="wish"></div>
+  <div class="party">
+    <h2>পার্টি কবে দেবে? 🥳</h2>
+    <input type="date" id="partyDate" aria-label="পার্টির তারিখ">
+    <button class="btn" id="partyBtn">দিন ঠিক করো</button>
+    <p id="partyOut"></p>
+  </div>
+  <button class="btn rose" id="again">আবার সেলিব্রেট করো</button>
+</section>
+
+<script>
+/* ===== EDIT THESE ===== */
+const NAME = "সুভদীপ চন্দ্র";
+const FROM = "তোমার বন্ধু";            // এখানে নিজের নাম লেখো
+const WISH = "নতুন বছরটা তোমার জন্য বড় সাফল্য, ভালো খাবার, প্রাণখোলা হাসি আর সব স্বপ্ন পূরণের হোক। এমনই দারুণ থেকো, তুমি সবকিছুর যোগ্য!";
+
+// photo: ছবির লিংক বা ফাইল পাথ দাও (যেমন "photos/trip.jpg"), না দিলে ইমোজি দেখাবে
+const MEMORIES = [
+  {emoji:"😂", color:"#ffd6e0", title:"যেদিন হাসি থামছিলই না", text:"কী এত মজা ছিল জানি না, কিন্তু দিনটা সেরা ছিল।", photo:""},
+  {emoji:"🍜", color:"#d6f5ea", title:"রাতের খাওয়াদাওয়া", text:"আমাদের সেরা আড্ডাগুলো হয়েছে গরম খাবারের প্লেটের সামনে।", photo:""},
+  {emoji:"📚", color:"#ffe9b3", title:"পরীক্ষার আগের টেনশন", text:"শেষ মুহূর্তের পড়া আর না-ঘুমানো রাত, তবুও আমরা পেরেছি।", photo:""},
+  {emoji:"🚶", color:"#e3dcff", title:"এলোমেলো হাঁটাহাঁটি", text:"কোনো প্ল্যান নেই, গন্তব্য নেই, শুধু ভালো সঙ্গ।", photo:""}
+];
+
+// শুধু "হ্যাঁ" চাপা যাবে। "না" পালিয়ে যাবে!
+const QUESTIONS = [
+  "আজ কি তোমার বিশেষ দিন?",
+  "তুমি কি বড় ট্রিট পাওয়ার যোগ্য?",
+  "তুমি কি এখানকার সবচেয়ে কুল মানুষ?",
+  "কেক কি আমাদের সঙ্গে ভাগ করে খাবে?",
+  "আমাদের সবাইকে পার্টি দেবে তো?",
+  "নতুন বছরটা কি দারুণ কাটবে?"
+];
+const TAUNTS = ["ভালো চেষ্টা 😜","একটু দেরি হয়ে গেল!","উঁহু, আজ না","ধরতে পারবে না!","হ্যাঁ বলে ফেলো 😄","হাহা, মিস!","এত জেদ কেন?","আবার চেষ্টা করো 😎"];
+/* ====================== */
+
+const $ = id => document.getElementById(id);
+const screens = ["welcome","memories","quiz","finale"];
+function show(id){screens.forEach(s=>$(s).classList.toggle("on",s===id));window.scrollTo(0,0)}
+
+$("nameBig").textContent = NAME;
+document.title = "শুভ জন্মদিন, " + NAME + "!";
+
+/* memories */
+$("rail").innerHTML = MEMORIES.map(m => `
+  <article class="mem">
+    <div class="pic" style="background:${m.color}">${m.photo ? `<img src="${m.photo}" alt="">` : m.emoji}</div>
+    <h2>${m.title}</h2><p>${m.text}</p>
+  </article>`).join("");
+
+/* confetti */
+const cv = $("fx"), cx = cv.getContext("2d"); let parts = [], raf = null;
+function fit(){cv.width = innerWidth*devicePixelRatio; cv.height = innerHeight*devicePixelRatio}
+addEventListener("resize",fit); fit();
+function burst(n=140, x=innerWidth/2, y=innerHeight*0.35){
+  const cols=["#ffb703","#ff5d8f","#7ee8c7","#fff3dc","#a58bff"];
+  for(let i=0;i<n;i++){
+    const a=Math.random()*Math.PI*2, s=4+Math.random()*9;
+    parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-5,w:6+Math.random()*6,h:4+Math.random()*6,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[i%cols.length],life:120+Math.random()*60});
+  }
+  if(!raf) raf=requestAnimationFrame(tick);
+}
+function tick(){
+  const d=devicePixelRatio; cx.clearRect(0,0,cv.width,cv.height);
+  parts=parts.filter(p=>p.life>0);
+  parts.forEach(p=>{
+    p.vy+=.25; p.vx*=.99; p.x+=p.vx; p.y+=p.vy; p.r+=p.vr; p.life--;
+    cx.save(); cx.translate(p.x*d,p.y*d); cx.rotate(p.r); cx.globalAlpha=Math.min(1,p.life/40);
+    cx.fillStyle=p.c; cx.fillRect(-p.w*d/2,-p.h*d/2,p.w*d,p.h*d); cx.restore();
+  });
+  raf = parts.length ? requestAnimationFrame(tick) : null;
+}
+
+/* flow */
+$("start").onclick = () => { burst(); show("memories"); };
+$("toQ").onclick = () => { qi = 0; show("quiz"); renderQ(); };
+
+let qi = 0;
+function renderQ(){
+  $("qText").textContent = QUESTIONS[qi];
+  $("progress").innerHTML = QUESTIONS.map((_,i)=>`<i class="${i<qi?'done':''}"></i>`).join("");
+  $("taunt").textContent = "";
+  resetNo();
+}
+$("yes").onclick = () => {
+  burst(60, innerWidth/2, innerHeight*0.55);
+  qi++;
+  if(qi >= QUESTIONS.length){ finish(); } else { renderQ(); }
+};
+function finish(){
+  $("finalTitle").textContent = "শুভ জন্মদিন, " + NAME.split(" ")[0] + "!";
+  $("wish").innerHTML = WISH + "<br><br>— " + FROM;
+  show("finale"); resetNo();
+  burst(220); setTimeout(()=>burst(160,innerWidth*0.2,innerHeight*0.3),400); setTimeout(()=>burst(160,innerWidth*0.8,innerHeight*0.3),700);
+}
+$("again").onclick = () => { burst(220); };
+$("partyBtn").onclick = () => {
+  const v = $("partyDate").value;
+  if(!v){ $("partyOut").textContent = "আগে একটা তারিখ বেছে নাও 😄"; return; }
+  const d = new Date(v + "T00:00:00").toLocaleDateString("bn-IN",{day:"numeric",month:"long",year:"numeric",weekday:"long"});
+  $("partyOut").textContent = "পার্টি হবে " + d + " 🎊 কথা দিলে কিন্তু!";
+  burst(160, innerWidth/2, innerHeight*0.6);
+};
+
+/* the runaway No button */
+const no = $("no"), yes = $("yes");
+let dodges = 0;
+function resetNo(){ no.classList.remove("flying"); no.style.left = no.style.top = ""; no.style.transform = ""; dodges = 0; no.textContent = "না"; }
+function dodge(e){
+  if(e){ e.preventDefault(); e.stopPropagation(); }
+  const r0 = no.getBoundingClientRect();
+  const w = r0.width, h = r0.height, pad = 12;
+  const y = yes.getBoundingClientRect();
+  const maxX = innerWidth - w - pad, maxY = innerHeight - h - pad - 8;
+  let x, yy, tries = 0;
+  do{
+    x = pad + Math.random()*(maxX-pad);
+    yy = pad + 60 + Math.random()*(maxY-pad-60);
+    tries++;
+  } while(tries < 40 && (
+    Math.hypot(x-r0.left, yy-r0.top) < 120 ||
+    (x < y.right+20 && x+w > y.left-20 && yy < y.bottom+20 && yy+h > y.top-20)
+  ));
+  no.classList.add("flying");
+  no.style.left = x + "px"; no.style.top = yy + "px";
+  dodges++;
+  $("taunt").textContent = TAUNTS[Math.floor(Math.random()*TAUNTS.length)];
+  if(dodges === 6) no.textContent = "প্লিজ?";
+  if(dodges === 12) no.textContent = "…";
+}
+["pointerenter","pointerdown","touchstart","click","focus"].forEach(ev => no.addEventListener(ev, dodge, {passive:false}));
+</script>
+</body>
+</html>
